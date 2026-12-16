@@ -1,5 +1,10 @@
 # kaneo-plugin-lead-ops
 
+> **Moved:** This plugin now lives in the
+> [kaneo-plugins](https://github.com/bakatrouble/kaneo-plugins) monorepo at
+> `plugins/lead-ops` (current release: `lead-ops-v0.2.0`). This repository is
+> archived and will not receive further updates.
+
 **Repository:** https://github.com/bakatrouble/kaneo-plugin-lead-ops
 
 A per-project **Lead Ops** panel for Kaneo: instead of status living in prose
