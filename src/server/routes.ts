@@ -12,6 +12,7 @@ import {
   setMasterHeadSchema,
   sliceSchema,
 } from "./schemas.js";
+import { LEAD_OPS_TOOL_DEFINITIONS, callLeadOpsTool } from "./mcp-tools.js";
 import { getState, putState, updateState } from "./store.js";
 import {
   LeadOpsError,
@@ -265,6 +266,39 @@ export function registerRoutes(kaneo: Kaneo) {
               body.answer,
               new Date().toISOString(),
             ),
+        );
+        return c.json({ state });
+      } catch (error) {
+        return handleError(c, error);
+      }
+    },
+  );
+
+  // Tool-discovery convention (see kaneo-plugin-mcp-bridge): advertise MCP
+  // tools at GET .../mcp/tools and dispatch at POST .../mcp/tools/call.
+  kaneo.routes.get("/projects/:projectId/mcp/tools", readGuard, async (c) => {
+    return c.json({ tools: LEAD_OPS_TOOL_DEFINITIONS });
+  });
+
+  kaneo.routes.post(
+    "/projects/:projectId/mcp/tools/call",
+    writeGuard,
+    async (c) => {
+      try {
+        const body: unknown = await c.req.json().catch(() => null);
+        const record =
+          typeof body === "object" && body !== null
+            ? (body as Record<string, unknown>)
+            : null;
+        const name = record?.name;
+        if (typeof name !== "string" || !name) {
+          return c.json({ error: "Expected { name, arguments }." }, 400);
+        }
+        const state = await callLeadOpsTool(
+          name,
+          record?.arguments ?? {},
+          kaneo.storage(c.get("workspaceId")),
+          c.req.param("projectId"),
         );
         return c.json({ state });
       } catch (error) {

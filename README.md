@@ -157,6 +157,22 @@ curl -X POST $B/gates -H 'Content-Type: application/json' \
   -d '{"slice":"decomp157w:s44","filter":"full","stages":{"fmt":0,"clippy":0}}'
 ```
 
+## MCP tool discovery
+
+Lead Ops implements the tool-discovery convention used by
+`kaneo-plugin-mcp-bridge`, so MCP clients can discover and call its write API
+as first-class tools instead of raw routes:
+
+- `GET /projects/:projectId/mcp/tools` (project `read`) →
+  `{ "tools": [...] }` — `get_state`, `upsert_slice`, `audit_slice`,
+  `delete_slice`, `upsert_lane`, `update_gate`, `set_queue`,
+  `set_master_head`, `upsert_decision`, `answer_decision`, `append_event`
+- `POST /projects/:projectId/mcp/tools/call` (project `update`) with
+  `{ "name": "<tool>", "arguments": { ... } }` → `{ "state": ... }`
+
+Definitions live in `src/server/mcp-tools.ts` alongside the dispatch, which
+reuses the same transitions as the REST endpoints.
+
 ## Install in a Kaneo instance
 
 Requires a Kaneo build that contains the plugin loader. As of Dec 2026 that
