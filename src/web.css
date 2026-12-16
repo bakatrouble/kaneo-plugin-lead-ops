@@ -171,3 +171,51 @@
   gap: 0.5rem;
   align-items: baseline;
 }
+
+.lop-history-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.lop-history-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.lop-history-search {
+  flex: 1;
+  min-width: 12rem;
+  max-width: 24rem;
+}
+
+.lop-history-slice-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.lop-history-slice {
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.lop-history-slice:hover {
+  text-decoration: underline;
+}
+
+.lop-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

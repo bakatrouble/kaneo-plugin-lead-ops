@@ -27,11 +27,13 @@ kaneo-plugin-lead-ops/
 │   │   ├── routes.ts     guarded endpoints under /api/plugins/kaneo-plugin-lead-ops/
 │   │   ├── events.ts     project.moved carries the state across workspaces
 │   │   └── schemas.ts    request bodies
-│   ├── web.tsx           defineWeb({ projectViews: [Lead Ops] })
+│   ├── web.tsx           defineWeb({ projectViews: [Lead Ops, History] })
 │   ├── web.css           plain CSS with lop- prefix, Kaneo CSS variables
 │   └── web/
 │       ├── lead-ops-view.tsx  the per-project panel (queue, decisions, lanes,
-│       │                      slices by status, gates, activity)
+│       │                      slices by status, gates, recent activity)
+│       ├── history-view.tsx   full event history with filters/search
+│       ├── history-filter.ts  pure category/search/slice filtering (+ tests)
 │       ├── use-lead-ops.ts    TanStack Query hooks over usePluginApi()
 │       └── translations.ts    en-US strings
 └── vendor/
@@ -40,7 +42,10 @@ kaneo-plugin-lead-ops/
 
 The panel is a **project view** (`projectViews`), so it attaches per project:
 open a project, pick **Lead Ops** in the layout switch. Pending decisions
-render with answer buttons wired to the same endpoint the lead uses.
+render with answer buttons wired to the same endpoint the lead uses. A second
+**Lead Ops History** view shows the full retained event log (latest 200) with
+category filters (slices/gates/decisions/lanes/queue), text search, per-slice
+drill-down (click a slice id in any row), and newest/oldest ordering.
 
 ## State model
 
